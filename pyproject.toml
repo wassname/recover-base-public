@@ -1,0 +1,23 @@
+[project]
+name = "recover-base"
+version = "0.1.0"
+description = "Measure how far continued pre-training recovers a base model from a chat model (OLMo 3 7B)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.8.0",
+    "transformers==4.57.1",
+    "peft==0.17.1",
+    "pyarrow>=18,<26",
+    "numpy<3",
+]
+
+[tool.uv]
+exclude-newer = "8 days"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
